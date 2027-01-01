@@ -19,12 +19,9 @@ sid = os.environ.get('CLAUDE_CODE_SESSION_ID', '')
 
 
 def agent():
-    # session-scoped identity (written by dawn) wins over the shared one
-    paths = [f'{HOME}/.envoak/session-identity/{sid}.env' if sid else None,
-             f'{HOME}/.envoak/current-identity.env']
-    for p in paths:
-        if not p or not os.path.exists(p):
-            continue
+    # only this session's own file (written by /hy): a machine-wide one names whoever claimed last
+    p = f'{HOME}/.envoak/session-identity/{sid}.env'
+    if sid and os.path.exists(p):
         m = re.search(r'ENVOAK_AGENT_LABEL="?([^"\n]+)', open(p).read())
         if m:
             return m.group(1)

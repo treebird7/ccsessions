@@ -11,6 +11,7 @@
 - **Temp-dir sessions are hidden** (prsan's `/var/folders/.../repo` clones, 80% of all sessions, shown as a project called "repo"); `m` lands on the rows it loaded and says `+N sessions` / `no more sessions`.
 
 ### Fixed (identity, tb-larr)
+- **`cc-agent-session` no longer names the wrong agent.** A session without its own identity file fell back to the machine-wide `current-identity.env` and showed whichever agent claimed last. It now uses `$TOAK_AGENT_ID`, or `?`.
 - **A resume acts as the session's own agent, not the caller.** `tbe resume` (headless and interactive) and the picker used to pass the caller's environment to `claude`, so a headless resume run by birdsan did a sherlock session's invoak work as birdsan. The resumed claude now gets the identity `/hy` pinned to that session (`~/.envoak/session-identity/<id>.env`: label, key id, trust level), with every caller `ENVOAK_*` / `INVOAK_*` variable removed (identity, master password, tokens, hive session). A session with no pinned identity runs with no agent label, so invoak and envoak refuse rather than act as the wrong agent; `--as <agent>` sets one. The machine-global `current-identity.env` (last claim wins) is never used. `tbe` says which identity it used on stderr.
 
 ### Added (picker)
