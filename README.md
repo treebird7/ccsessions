@@ -201,9 +201,8 @@ never receive it.
 
 The start time is the first timestamp in the
 session's jsonl, so it survives `--resume`. The agent label comes from
-`~/.envoak/session-identity/<session-id>.env` (written by the `dawn` skill), falling back to
-`~/.envoak/current-identity.env` and then `$TOAK_AGENT_ID` — without envoak it just prints
-`$TOAK_AGENT_ID` or `?`.
+`~/.envoak/session-identity/<session-id>.env` (written by the `/hy` skill), falling back to
+`$TOAK_AGENT_ID` — without envoak it just prints `$TOAK_AGENT_ID` or `?`.
 
 ## License
 
